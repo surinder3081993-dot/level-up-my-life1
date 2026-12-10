@@ -1,74 +1,277 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827"><meta name="description" content="LEVEL UP — your personal growth companion">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
-<title>LEVEL UP — My Life</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Level Up Daily</title>
+
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#121e30;--panel2:#1a2940;--line:#293951;--text:#f3f6fc;--muted:#9aaac0;--green:#35d39a;--gold:#ffd166;--blue:#76a9ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#182943 0,#0b1220 55%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-header{padding:24px 18px 16px;max-width:760px;margin:auto}main{max-width:760px;margin:auto;padding:0 14px 40px}
-.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:12px;letter-spacing:2px;color:var(--green);font-weight:800}.lang{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:8px 12px}
-h1{font-size:30px;line-height:1.1;margin:14px 0 6px} .sub{color:var(--muted);margin:0}
-.card{background:linear-gradient(145deg,#15243a,#101a2a);border:1px solid var(--line);border-radius:20px;padding:17px;margin:14px 0;box-shadow:0 12px 28px #0002}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}.stat{background:#20314a;border-radius:14px;padding:12px}.stat small{color:var(--muted);display:block;font-size:11px}.stat strong{font-size:23px;display:block;margin-top:3px}
-.progress{height:9px;background:#293951;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--green),#87edbd);width:0}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.section-title{font-size:18px;margin:4px 0 12px}.muted{color:var(--muted);font-size:13px}
-.category{border:1px solid var(--line);border-radius:15px;margin:10px 0;overflow:hidden;background:#111d2e}.cathead{width:100%;background:none;border:0;color:var(--text);padding:14px;text-align:left;display:flex;align-items:center;gap:12px;font:inherit}.emoji{font-size:23px}.catname{font-weight:700;flex:1}.count{color:var(--green);font-size:12px}
-.tasks{padding:0 14px 12px;display:none}.category.open .tasks{display:block}.task{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #25364d}.task input{accent-color:var(--green);width:19px;height:19px}.task label{flex:1}
-input[type=text],textarea{width:100%;background:#0d1726;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px;font:inherit;margin:7px 0 12px}textarea{min-height:90px;resize:vertical}
-button.primary{border:0;border-radius:13px;background:var(--green);color:#062117;font-weight:800;padding:12px 16px;font:inherit;cursor:pointer}button.secondary{border:1px solid var(--line);background:#1a2940;color:var(--text);border-radius:12px;padding:10px 13px;font:inherit}
-.badge{background:#263850;color:var(--gold);border-radius:20px;padding:5px 10px;font-size:12px}.quote{font-size:19px;font-weight:800;line-height:1.35}.quote span{color:var(--gold)}.footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
-.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{background:#20314a;border-radius:10px;padding:8px 2px;text-align:center;font-size:11px;color:var(--muted)}.day b{display:block;color:var(--text);font-size:14px;margin-top:5px}
-@media(min-width:600px){h1{font-size:38px}.card{padding:20px}}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+padding:20px;
+max-width:800px;
+margin:auto;
+}
+
+h1{
+text-align:center;
+margin-bottom:15px;
+}
+
+.card{
+background:#1e293b;
+padding:15px;
+border-radius:15px;
+margin-bottom:15px;
+}
+
+h2{
+margin-bottom:10px;
+}
+
+.task{
+display:flex;
+align-items:center;
+padding:10px 0;
+border-bottom:1px solid #334155;
+}
+
+.task:last-child{
+border-bottom:none;
+}
+
+.task label{
+margin-left:10px;
+flex:1;
+}
+
+.progress{
+height:20px;
+background:#334155;
+border-radius:20px;
+overflow:hidden;
+margin-top:10px;
+}
+
+.progress-fill{
+height:100%;
+background:#22c55e;
+width:0%;
+transition:.3s;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+text-align:center;
+}
+
+.stat{
+background:#334155;
+padding:10px;
+border-radius:10px;
+}
+
+.level{
+font-size:28px;
+font-weight:bold;
+color:#22c55e;
+}
+
+.quote{
+font-style:italic;
+text-align:center;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#22c55e;
+border:none;
+border-radius:10px;
+color:white;
+font-size:16px;
+margin-top:10px;
+cursor:pointer;
+}
 </style>
 </head>
 <body>
-<header><div class="top"><div class="brand">✦ LEVEL UP 2.0</div><button class="lang" id="langBtn">हिंदी</button></div><h1 id="headline">Build your best self.</h1><p class="sub" id="tagline">Small steps. Strong habits. A better you.</p></header>
-<main>
-<section class="card">
- <div class="row"><div><div class="muted" id="levelLabel">YOUR LEVEL</div><div style="font-size:25px;font-weight:800" id="level">Level 1 · Beginner</div></div><span class="badge" id="streak">Start today ✨</span></div>
- <div class="stats"><div class="stat"><small id="xpLabel">TOTAL XP</small><strong id="xp">0</strong></div><div class="stat"><small id="doneLabel">DONE TODAY</small><strong id="done">0/20</strong></div><div class="stat"><small id="rateLabel">COMPLETION</small><strong id="rate">0%</strong></div></div>
- <div class="row muted"><span id="nextLabel">Progress to next level</span><span id="next">0 / 500 XP</span></div><div class="progress" style="margin-top:8px"><span id="bar"></span></div>
-</section>
-<section class="card"><div class="row"><h2 class="section-title" id="missionTitle">Today's missions</h2><span class="badge" id="date"></span></div><p class="muted" id="missionSub">Tick off each small win. Every task earns 20 XP.</p><div id="categories"></div></section>
-<section class="card"><h2 class="section-title" id="goalTitle">🎯 My main goal</h2><input id="goal" type="text" placeholder="What do you want to achieve?"><h2 class="section-title" id="journalTitle">📝 Daily reflection</h2><textarea id="journal" placeholder="What went well? What will I improve tomorrow?"></textarea><button class="primary" id="saveBtn">Save today's reflection</button><span class="muted" id="saved" style="margin-left:10px"></span></section>
-<section class="card"><h2 class="section-title" id="weekTitle">📊 Last 7 days</h2><div class="week" id="week"></div><p class="muted" id="weekNote">Your daily completed tasks are saved on this device.</p></section>
-<section class="card"><div class="quote" id="quote">Don't compete with others.<br><span>Compete with yesterday's YOU.</span></div><p class="muted" id="quoteSub">आज का 1% improvement, कल की बड़ी सफलता।</p></section>
-<div class="row"><button class="secondary" id="exportBtn">Export my data</button><button class="secondary" id="resetBtn">Reset today's tasks</button></div>
-<div class="footer">Your progress is stored locally on this device. Keep showing up. 💚</div>
-</main>
+
+<h1>🚀 LEVEL UP DAILY</h1>
+
+<div class="card">
+<div class="stats">
+<div class="stat">
+<div class="level" id="level">1</div>
+<div>Level</div>
+</div>
+
+<div class="stat">
+<div class="level" id="xp">0</div>
+<div>XP</div>
+</div>
+
+<div class="stat">
+<div class="level" id="streak">0</div>
+<div>Days</div>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>🌅 Morning Routine (5 AM - 8 AM)</h2>
+
+<div class="task"><input type="checkbox" class="taskbox" value="10"><label>Wake Up at 5:00 AM</label></div>
+<div class="task"><input type="checkbox" class="taskbox" value="5"><label>Drink Water</label></div>
+<div class="task"><input type="checkbox" class="taskbox" value="20"><label>Exercise</label></div>
+<div class="task"><input type="checkbox" class="taskbox" value="15"><label>Reading</label></div>
+<div class="task"><input type="checkbox" class="taskbox" value="15"><label>Skill Learning</label></div>
+<div class="task"><input type="checkbox" class="taskbox" value="10"><label>Day Planning</label></div>
+
+<div class="progress">
+<div class="progress-fill" id="morningBar"></div>
+</div>
+</div>
+
+<div class="card">
+<h2>🌙 Night Routine (8 PM - 11 PM)</h2>
+
+<div class="task"><input type="checkbox" class="taskbox" value="10"><label>Review Day</label></div>
+<div class="task"><input type="checkbox" class="taskbox" value="15"><label>Learn Something</label></div>
+<div class="task"><input type="checkbox" class="taskbox" value="10"><label>Tomorrow Planning</label></div>
+<div class="task"><input type="checkbox" class="taskbox" value="10"><label>Gratitude Journal</label></div>
+<div class="task"><input type="checkbox" class="taskbox" value="10"><label>Digital Detox</label></div>
+<div class="task"><input type="checkbox" class="taskbox" value="10"><label>Sleep Preparation</label></div>
+
+<div class="progress">
+<div class="progress-fill" id="nightBar"></div>
+</div>
+</div>
+
+<div class="card">
+<h2>🏆 Achievements</h2>
+<ul id="achievements">
+<li>Complete morning routine ⭐</li>
+<li>Complete night routine ⭐</li>
+<li>Reach Level 5 ⭐</li>
+<li>7 Day Streak ⭐</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>💡 Daily Motivation</h2>
+<p class="quote" id="quote">
+Discipline is choosing between what you want now and what you want most.
+</p>
+</div>
+
+<div class="card">
+<button onclick="resetDay()">Reset Day</button>
+</div>
+
 <script>
-const categories=[
- {id:'health',icon:'💪',en:'Health & Fitness',hi:'स्वास्थ्य और फिटनेस',tasks:[['20-minute exercise','20 मिनट व्यायाम'],['Drink enough water','पर्याप्त पानी पिएँ'],['Take a 20-minute walk','20 मिनट टहलें'],['Sleep on time','समय पर सोएँ']]},
- {id:'learning',icon:'🧠',en:'Knowledge & Learning',hi:'ज्ञान और सीखना',tasks:[['Learn for 30 minutes','30 मिनट कुछ नया सीखें'],['Read for 10 minutes','10 मिनट पढ़ें'],['Learn one new English word','एक नया English शब्द सीखें']]},
- {id:'career',icon:'💼',en:'Career & Skills',hi:'करियर और स्किल्स',tasks:[['Practice a professional skill','एक प्रोफेशनल स्किल की प्रैक्टिस करें'],['Improve computer knowledge','कंप्यूटर ज्ञान बढ़ाएँ'],['Complete one career task','करियर का एक काम पूरा करें']]},
- {id:'finance',icon:'💰',en:'Money & Finance',hi:'पैसा और फाइनेंस',tasks:[["Record today's expenses",'आज के खर्च लिखें'],['Learn one financial concept','फाइनेंस की एक बात सीखें'],['Review savings goals','बचत के लक्ष्य देखें']]},
- {id:'confidence',icon:'🗣️',en:'Confidence & Communication',hi:'आत्मविश्वास और बातचीत',tasks:[['Speak English for 5 minutes','5 मिनट English बोलें'],['Practice communication','बातचीत की प्रैक्टिस करें'],['Express one idea clearly','एक विचार साफ़ तरीके से बताएँ']]},
- {id:'discipline',icon:'🎯',en:'Discipline & Productivity',hi:'अनुशासन और प्रोडक्टिविटी',tasks:[['Wake up at planned time','तय समय पर उठें'],['Finish your main task','अपना मुख्य काम पूरा करें'],['Plan tomorrow','कल की योजना बनाएँ']]}
-];
-const total=categories.reduce((n,c)=>n+c.tasks.length,0),today=()=>new Date().toISOString().slice(0,10);
-let data=JSON.parse(localStorage.getItem('levelup-v1')||'{}');data.days=data.days||{};data.goal=data.goal||'';data.journals=data.journals||{};let lang=data.lang||'en';
-const $=id=>document.getElementById(id),dayData=()=>data.days[today()]||(data.days[today()]={});
-function save(){localStorage.setItem('levelup-v1',JSON.stringify(data))}
-function allTasks(){return categories.flatMap(c=>c.tasks.map((t,i)=>({id:c.id+'-'+i,en:t[0],hi:t[1]})))}
-function render(){
- const d=dayData(),done=Object.values(d).filter(Boolean).length,xp=Object.values(data.days).reduce((n,v)=>n+Object.values(v).filter(Boolean).length*20,0),level=Math.floor(xp/500)+1;
- $('level').textContent=(lang==='en'?'Level ':'लेवल ')+level+' · '+(level===1?'Beginner':level<4?'Growing':'Achiever');$('xp').textContent=xp;$('done').textContent=done+'/'+total;$('rate').textContent=Math.round(done/total*100)+'%';$('next').textContent=(xp%500)+' / 500 XP';$('bar').style.width=(xp%500)/5+'%';$('date').textContent=new Date().toLocaleDateString(lang==='hi'?'hi-IN':'en-IN',{day:'numeric',month:'short'});
- $('categories').innerHTML=categories.map(c=>{let n=c.tasks.filter((_,i)=>d[c.id+'-'+i]).length;return `<div class="category ${c.id==='health'?'open':''}"><button class="cathead"><span class="emoji">${c.icon}</span><span class="catname">${lang==='en'?c.en:c.hi}</span><span class="count">${n}/${c.tasks.length}</span><span>⌄</span></button><div class="tasks">${c.tasks.map((t,i)=>`<div class="task"><input type="checkbox" id="${c.id}-${i}" ${d[c.id+'-'+i]?'checked':''}><label for="${c.id}-${i}">${lang==='en'?t[0]:t[1]}</label></div>`).join('')}</div></div>`}).join('');
- document.querySelectorAll('.cathead').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
- document.querySelectorAll('.task input').forEach(el=>el.onchange=()=>{d[el.id]=el.checked;save();render()});
- $('goal').value=data.goal;$('journal').value=data.journals[today()]||'';
- const days=[];for(let i=6;i>=0;i--){let dt=new Date();dt.setDate(dt.getDate()-i);let k=dt.toISOString().slice(0,10),v=Object.values(data.days[k]||{}).filter(Boolean).length;days.push(`<div class="day">${dt.toLocaleDateString(lang==='hi'?'hi-IN':'en-IN',{weekday:'short'})}<b>${v}</b></div>`)}$('week').innerHTML=days.join('');
- $('streak').textContent=done===total?'Perfect day 🏆':(lang==='en'?'Keep going ✨':'जारी रखें ✨');
+
+let xp = Number(localStorage.getItem("xp")) || 0;
+let streak = Number(localStorage.getItem("streak")) || 0;
+
+const boxes = document.querySelectorAll(".taskbox");
+
+boxes.forEach((box,index)=>{
+const saved = localStorage.getItem("task_"+index);
+if(saved==="true") box.checked=true;
+
+box.addEventListener("change",()=>{
+localStorage.setItem("task_"+index,box.checked);
+updateStats();
+});
+});
+
+function updateStats(){
+
+let total=boxes.length;
+let checked=0;
+let newXP=0;
+
+boxes.forEach(box=>{
+if(box.checked){
+checked++;
+newXP+=Number(box.value);
 }
-function translate(){const hi=lang==='hi';$('headline').textContent=hi?'अपना बेहतर रूप बनाएं।':'Build your best self.';$('tagline').textContent=hi?'छोटे कदम। मजबूत आदतें। बेहतर आप।':'Small steps. Strong habits. A better you.';$('langBtn').textContent=hi?'English':'हिंदी';$('levelLabel').textContent=hi?'आपका लेवल':'YOUR LEVEL';$('xpLabel').textContent='TOTAL XP';$('doneLabel').textContent=hi?'आज पूरे':'DONE TODAY';$('rateLabel').textContent=hi?'प्रगति':'COMPLETION';$('nextLabel').textContent=hi?'अगले लेवल तक':'Progress to next level';$('missionTitle').textContent=hi?'आज के मिशन':'Today’s missions';$('missionSub').textContent=hi?'हर छोटे काम पर 20 XP मिलते हैं।':'Tick off each small win. Every task earns 20 XP.';$('goalTitle').textContent=hi?'🎯 मेरा मुख्य लक्ष्य':'🎯 My main goal';$('goal').placeholder=hi?'आप क्या हासिल करना चाहते हैं?':'What do you want to achieve?';$('journalTitle').textContent=hi?'📝 आज का अनुभव':'📝 Daily reflection';$('journal').placeholder=hi?'आज क्या अच्छा रहा? कल क्या सुधारेंगे?':'What went well? What will I improve tomorrow?';$('saveBtn').textContent=hi?'आज की reflection सेव करें':"Save today's reflection";$('weekTitle').textContent=hi?'📊 पिछले 7 दिन':'📊 Last 7 days';$('weekNote').textContent=hi?'आपकी प्रगति इसी डिवाइस पर सेव होती है।':'Your daily completed tasks are saved on this device.';$('exportBtn').textContent=hi?'मेरा डेटा डाउनलोड करें':'Export my data';$('resetBtn').textContent=hi?'आज के टास्क रीसेट करें':"Reset today's tasks";$('saved').textContent='';render()}
-$('langBtn').onclick=()=>{lang=lang==='en'?'hi':'en';data.lang=lang;save();translate()};
-$('goal').oninput=e=>{data.goal=e.target.value;save()};
-$('saveBtn').onclick=()=>{data.journals[today()]=$('journal').value;save();$('saved').textContent=lang==='hi'?'सेव हो गया ✓':'Saved ✓'};
-$('resetBtn').onclick=()=>{if(confirm(lang==='hi'?'आज के सभी टास्क रीसेट करें?':'Reset all of today’s tasks?')){data.days[today()]={};save();render()}};
-$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='level-up-progress.json';a.click();URL.revokeObjectURL(a.href)};
-translate();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js');
+});
+
+xp = newXP;
+
+localStorage.setItem("xp",xp);
+
+document.getElementById("xp").textContent=xp;
+
+let level=Math.floor(xp/100)+1;
+document.getElementById("level").textContent=level;
+
+let morning=0;
+let morningDone=0;
+
+for(let i=0;i<6;i++){
+morning++;
+if(boxes[i].checked) morningDone++;
+}
+
+let night=0;
+let nightDone=0;
+
+for(let i=6;i<12;i++){
+night++;
+if(boxes[i].checked) nightDone++;
+}
+
+document.getElementById("morningBar")
+.style.width=(morningDone/morning*100)+"%";
+
+document.getElementById("nightBar")
+.style.width=(nightDone/night*100)+"%";
+}
+
+function resetDay(){
+
+boxes.forEach((box,index)=>{
+box.checked=false;
+localStorage.removeItem("task_"+index);
+});
+
+streak++;
+localStorage.setItem("streak",streak);
+
+document.getElementById("streak").textContent=streak;
+
+updateStats();
+}
+
+document.getElementById("streak").textContent=streak;
+
+updateStats();
+
+const quotes=[
+"Small daily improvements create huge results.",
+"Discipline beats motivation.",
+"Success begins at 5 AM.",
+"Your future is built today.",
+"Consistency creates greatness."
+];
+
+document.getElementById("quote").textContent =
+quotes[Math.floor(Math.random()*quotes.length)];
+
 </script>
-</body></html>
+
+</body>
+</html>
